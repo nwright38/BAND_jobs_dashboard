@@ -11,7 +11,8 @@ cmd = ["sacct", "-a", "-X", "-n", "-P",
 out = subprocess.run(cmd, stdout=subprocess.PIPE,
                      universal_newlines=True).stdout
 
-rate_cutoff = datetime.now() - timedelta(days=30)
+recent_window = 30
+rate_cutoff = datetime.now() - timedelta(days=recent_window)
 recent_completed = 0
 
 rate_window_start = max(rate_cutoff, datetime.fromisoformat(start_date))
@@ -34,6 +35,7 @@ data = {
     "users": [{"user": u, "states": dict(counts[u])} for u in ranked],
     "recent_completed": recent_completed,
     "recent_completed_per_day": recent_completed / rate_window_days,
+    "recent_window_days": rate_window_days,
 }
 
 with open("leaderboard.json", "w") as f:

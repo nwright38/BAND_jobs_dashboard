@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-02T10:36",
+  "updated": "2026-12-02T10:43",
   "users": [
     {
       "user": "jphelan",
       "states": {
         "PENDING": 1,
-        "RUNNING": 4341,
+        "RUNNING": 4325,
         "COMPLETED": 20382,
         "TIMEOUT": 108,
-        "FAILED": 68155,
+        "FAILED": 68171,
         "CANCELLED": 24
       }
     },
@@ -29,5 +29,6 @@
     }
   ],
   "recent_completed": 20382,
-  "recent_completed_per_day": 679.3999999947576
+  "recent_completed_per_day": 679.3999999939714,
+  "recent_window_days": 30.0000000002662
 }
