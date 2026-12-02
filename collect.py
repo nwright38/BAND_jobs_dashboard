@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
 
-start_date = "2026-11-30"
+start_date = "2026-11-01"
 cmd = ["sacct", "-a", "-X", "-n", "-P",
        "--name=clas12sim", "-S", start_date,
        "-o", "User,State,End"]

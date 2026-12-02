@@ -1,12 +1,23 @@
 {
-  "updated": "2026-12-02T10:22",
+  "updated": "2026-12-02T10:29",
   "users": [
     {
       "user": "jphelan",
       "states": {
         "PENDING": 1,
-        "RUNNING": 4959,
-        "FAILED": 43
+        "RUNNING": 4600,
+        "COMPLETED": 20382,
+        "TIMEOUT": 108,
+        "FAILED": 67896,
+        "CANCELLED": 24
+      }
+    },
+    {
+      "user": "tkutz",
+      "states": {
+        "CANCELLED": 418,
+        "FAILED": 9993,
+        "TIMEOUT": 7
       }
     },
     {
