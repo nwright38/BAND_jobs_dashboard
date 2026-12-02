@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BAND leaderboard</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px; text-align: right; border-bottom: 1px solid #ddd; }
+    th:nth-child(2), td:nth-child(2) { text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>BAND leaderboard</h1>
+  <p id="updated"></p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>User</th><th>Completed</th><th>Failed</th><th>Success</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    fetch("leaderboard.json")
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("updated").textContent = "Updated " + data.updated;
+        const rows = document.getElementById("rows");
+        data.users.forEach((u, i) => {
+          const s = u.states;
+          const done = s.COMPLETED || 0;
+          const failed = s.FAILED || 0;
+          const finished = done + failed + (s.TIMEOUT || 0) + (s.CANCELLED || 0);
+          const rate = finished ? Math.round(100 * done / finished) + "%" : "–";
+          rows.innerHTML += `<tr><td>${i + 1}</td><td>${u.user}</td>
+            <td>${done.toLocaleString()}</td><td>${failed.toLocaleString()}</td>
+            <td>${rate}</td></tr>`;
+        });
+      });
+  </script>
+</body>
+</html>

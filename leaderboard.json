@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-02T00:04",
+  "users": [
+    {
+      "user": "jphelan",
+      "states": {
+        "PENDING": 2,
+        "RUNNING": 1,
+        "COMPLETED": 20382,
+        "TIMEOUT": 108,
+        "FAILED": 67494,
+        "CANCELLED": 24
+      }
+    },
+    {
+      "user": "tkutz",
+      "states": {
+        "CANCELLED": 418,
+        "FAILED": 9993,
+        "TIMEOUT": 7
+      }
+    },
+    {
+      "user": "nwright",
+      "states": {
+        "FAILED": 9999,
+        "PENDING": 1
+      }
+    }
+  ]
+}
