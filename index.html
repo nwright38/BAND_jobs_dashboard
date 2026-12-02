@@ -2,40 +2,64 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>BAND leaderboard</title>
+  <title>RGA Event Generation</title>
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
-    table { width: 100%; border-collapse: collapse; }
+    table { width: 100%; border-collapse: collapse;font-size: 15px;  }
     th, td { padding: 8px; text-align: right; border-bottom: 1px solid #ddd; }
     th:nth-child(2), td:nth-child(2) { text-align: left; }
+    .battery { background: #eee; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 24px;}
+    .charge  { background: #2a9d4b; height: 100%; width: 0; transition: width 0.6s; }
   </style>
 </head>
 <body>
-  <h1>BAND leaderboard</h1>
+  <h1>RGA Event Generation</h1>
   <p id="updated"></p>
+  <p id="progress"></p>
+  <div class="battery">
+    <div class="charge" id="charge"></div>
+  </div>
+  <p id="projection"></p>
+  <h3>Leaderboard</h3>
   <table>
     <thead>
-      <tr><th>#</th><th>User</th><th>Completed</th><th>Failed</th><th>Success</th></tr>
+      <tr><th>#</th><th>User</th><th>Submitted</th><th>Completed</th><th>Share</th></tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
 
   <script>
+    const EVENTS_BASELINE = 66000;
+    const EVENTS_PER_JOB = .01;
+    const EVENTS_GOAL = 660000;
+
+    let totalEventsCompleted = EVENTS_BASELINE;
+    let totalJobsCompleted = 0;
     fetch("leaderboard.json")
       .then(r => r.json())
       .then(data => {
         document.getElementById("updated").textContent = "Updated " + data.updated;
         const rows = document.getElementById("rows");
+        for (const u of data.users) {
+          const s = u.states;
+          const done = s.COMPLETED || 0;
+          totalEventsCompleted += done*EVENTS_PER_JOB;
+          totalJobsCompleted += done;
+        }
         data.users.forEach((u, i) => {
           const s = u.states;
           const done = s.COMPLETED || 0;
           const failed = s.FAILED || 0;
-          const finished = done + failed + (s.TIMEOUT || 0) + (s.CANCELLED || 0);
-          const rate = finished ? Math.round(100 * done / finished) + "%" : "–";
+          const finished = done + failed + (s.TIMEOUT || 0) + (s.CANCELLED || 0) + (s.PENDING || 0) + + (s.RUNNING || 0);
+          const rate = done ? Math.round(100 * done / totalJobsCompleted) + "%" : "–";
           rows.innerHTML += `<tr><td>${i + 1}</td><td>${u.user}</td>
-            <td>${done.toLocaleString()}</td><td>${failed.toLocaleString()}</td>
+            <td>${finished.toLocaleString()}</td><td>${done.toLocaleString()}</td>
             <td>${rate}</td></tr>`;
         });
+        
+        const progress = Math.round( 100 * totalEventsCompleted / EVENTS_GOAL);
+        document.getElementById("progress").textContent = `We've generated approx ${Math.round(totalEventsCompleted)} of ${EVENTS_GOAL} events. Progress: ${progress}%`;        
+        document.getElementById("charge").style.width = progress + "%";
       });
   </script>
 </body>
