@@ -1,19 +1,22 @@
 {
-  "updated": "2026-12-02T00:12",
+  "updated": "2026-12-02T10:22",
   "users": [
     {
       "user": "jphelan",
       "states": {
-        "PENDING": 2,
-        "RUNNING": 1
+        "PENDING": 1,
+        "RUNNING": 4959,
+        "FAILED": 43
       }
     },
     {
       "user": "nwright",
       "states": {
-        "FAILED": 9999,
-        "PENDING": 1
+        "FAILED": 19998,
+        "RUNNING": 11
       }
     }
-  ]
+  ],
+  "recent_completed": 0,
+  "recent_completed_per_day": 0.0
 }
