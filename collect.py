@@ -11,7 +11,7 @@ cmd = ["sacct", "-a", "-X", "-n", "-P",
 out = subprocess.run(cmd, stdout=subprocess.PIPE,
                      universal_newlines=True).stdout
 
-rate_cutoff = datetime.now() - timedelta(days=7)
+rate_cutoff = datetime.now() - timedelta(days=30)
 recent_completed = 0
 
 rate_window_start = max(rate_cutoff, datetime.fromisoformat(start_date))
