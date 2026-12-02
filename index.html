@@ -50,16 +50,23 @@
           const s = u.states;
           const done = s.COMPLETED || 0;
           const failed = s.FAILED || 0;
-          const finished = done + failed + (s.TIMEOUT || 0) + (s.CANCELLED || 0) + (s.PENDING || 0) + + (s.RUNNING || 0);
-          const rate = done ? Math.round(100 * done / totalJobsCompleted) + "%" : "–";
+          const finished = done + failed + (s.TIMEOUT || 0) + (s.CANCELLED || 0) + (s.PENDING || 0) + (s.RUNNING || 0);
+          const share = done ? Math.round(100 * done / totalJobsCompleted) + "%" : "–";
           rows.innerHTML += `<tr><td>${i + 1}</td><td>${u.user}</td>
             <td>${finished.toLocaleString()}</td><td>${done.toLocaleString()}</td>
-            <td>${rate}</td></tr>`;
+            <td>${share}</td></tr>`;
         });
         
         const progress = Math.round( 100 * totalEventsCompleted / EVENTS_GOAL);
         document.getElementById("progress").textContent = `We've generated approx ${Math.round(totalEventsCompleted)} of ${EVENTS_GOAL} events. Progress: ${progress}%`;        
         document.getElementById("charge").style.width = progress + "%";
+
+        const recentJobRate = data.recent_completed_per_day; 
+        const remainingEvents = EVENTS_GOAL - totalEventsCompleted;
+        const daysRemaining = remainingEvents / (recentJobRate * EVENTS_PER_JOB);
+        const projection = daysRemaining > 0 ? `At the current rate of ${recentJobRate.toLocaleString()} jobs/day, we expect to reach the goal in ${Math.round(daysRemaining)} days.` : "We have reached the goal!";
+        document.getElementById("projection").textContent = projection;
+
       });
   </script>
 </body>
