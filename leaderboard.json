@@ -1,15 +1,36 @@
 {
-  "updated": "2026-12-02T15:18",
+  "updated": "2026-12-02T15:24",
   "users": [
+    {
+      "user": "schmidta",
+      "states": {
+        "COMPLETED": 161121,
+        "TIMEOUT": 10394,
+        "CANCELLED": 58,
+        "FAILED": 10485
+      },
+      "n_generated": 0.0,
+      "n_gemc": 0.0
+    },
     {
       "user": "jphelan",
       "states": {
         "PENDING": 1,
+        "TIMEOUT": 723,
+        "COMPLETED": 112629,
         "RUNNING": 5,
-        "COMPLETED": 20382,
-        "TIMEOUT": 108,
-        "FAILED": 72491,
-        "CANCELLED": 24
+        "FAILED": 102511,
+        "CANCELLED": 35
+      },
+      "n_generated": 0.0,
+      "n_gemc": 0.0
+    },
+    {
+      "user": "hauenst",
+      "states": {
+        "FAILED": 2,
+        "COMPLETED": 19875,
+        "TIMEOUT": 125
       },
       "n_generated": 0.0,
       "n_gemc": 0.0
@@ -17,9 +38,10 @@
     {
       "user": "tkutz",
       "states": {
-        "CANCELLED": 418,
-        "FAILED": 9993,
-        "TIMEOUT": 7
+        "COMPLETED": 16316,
+        "TIMEOUT": 1690,
+        "FAILED": 9994,
+        "CANCELLED": 418
       },
       "n_generated": 0.0,
       "n_gemc": 0.0
@@ -27,14 +49,16 @@
     {
       "user": "nwright",
       "states": {
-        "FAILED": 19998,
+        "COMPLETED": 9994,
+        "TIMEOUT": 5,
+        "FAILED": 19999,
         "RUNNING": 11
       },
       "n_generated": 0.0,
       "n_gemc": 0.0
     }
   ],
-  "recent_completed": 20382,
-  "recent_completed_per_day": 644.2278592886797,
-  "recent_window_days": 31.637874249189814
+  "recent_completed": 319935,
+  "recent_completed_per_day": 3453.4463021363676,
+  "recent_window_days": 92.64223966710648
 }
