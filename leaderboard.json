@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T15:24",
+  "updated": "2026-12-02T15:37",
   "users": [
     {
       "user": "schmidta",
@@ -58,7 +58,7 @@
       "n_gemc": 0.0
     }
   ],
-  "recent_completed": 319935,
-  "recent_completed_per_day": 3453.4463021363676,
-  "recent_window_days": 92.64223966710648
+  "recent_completed": 20378,
+  "recent_completed_per_day": 679.266666659853,
+  "recent_window_days": 30.00000000030093
 }
