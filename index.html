@@ -63,9 +63,19 @@
 
         const recentJobRate = data.recent_completed_per_day; 
         const remainingEvents = EVENTS_GOAL - totalEventsCompleted;
-        const daysRemaining = remainingEvents / (recentJobRate * EVENTS_PER_JOB);
-        const projection = daysRemaining > 0 ? `At the current rate of ${recentJobRate.toLocaleString()} jobs/day, we expect to reach the goal in ${Math.round(daysRemaining)} days.` : "We have reached the goal!";
-        document.getElementById("projection").textContent = projection;
+        const daysRemaining = recentJobRate > 0 ? remainingEvents / (recentJobRate * EVENTS_PER_JOB) : Infinity;
+        const finishDate = new Date(Date.now() + daysRemaining*86400000);
+        const niceDate = finishDate.toLocaleDateString("en-US",
+        { month: "long", day: "numeric", year: "numeric" });  
+
+        const recentRateWindow = Math.round(data.recent_window_days);
+        let projection_message = "";
+        if (daysRemaining === Infinity) {
+          projection_message = `We haven't completed any jobs in the last ${recentRateWindow} days. No end date projection :(`;
+        } else {
+          projection_message = `If we generate at the rate of the last ${recentRateWindow} days, we'll finish on ${niceDate}.`;
+        }
+        document.getElementById("projection").textContent = projection_message;
 
       });
   </script>
