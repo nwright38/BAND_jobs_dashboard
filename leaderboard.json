@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T15:37",
+  "updated": "2026-12-02T17:20",
   "users": [
     {
       "user": "schmidta",
@@ -51,14 +51,13 @@
       "states": {
         "COMPLETED": 9994,
         "TIMEOUT": 5,
-        "FAILED": 19999,
-        "RUNNING": 11
+        "FAILED": 20010
       },
       "n_generated": 0.0,
       "n_gemc": 0.0
     }
   ],
   "recent_completed": 20378,
-  "recent_completed_per_day": 679.266666659853,
-  "recent_window_days": 30.00000000030093
+  "recent_completed_per_day": 679.2666666611633,
+  "recent_window_days": 30.000000000243055
 }
