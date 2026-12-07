@@ -35,7 +35,7 @@
 
     let totalEventsCompleted = EVENTS_BASELINE;
     let totalJobsCompleted = 0;
-    fetch("leaderboard.json")
+    fetch("leaderboard.json?t=" + Date.now())
       .then(r => r.json())
       .then(data => {
         document.getElementById("updated").textContent = "Updated " + data.updated;
