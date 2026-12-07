@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-07T00:00",
+  "updated": "2026-12-07T00:21",
   "users": [
     {
       "user": "jphelan",
       "states": {
         "PENDING": 2,
-        "RUNNING": 5079,
-        "FAILED": 6152,
+        "RUNNING": 4908,
+        "FAILED": 6323,
         "TIMEOUT": 4,
         "CANCELLED": 4,
         "COMPLETED": 9998,
@@ -18,7 +18,7 @@
     {
       "user": "nwright",
       "states": {
-        "FAILED": 15004,
+        "FAILED": 25003,
         "COMPLETED": 11,
         "TIMEOUT": 7,
         "PENDING": 1
@@ -28,6 +28,6 @@
     }
   ],
   "recent_completed": 10009,
-  "recent_completed_per_day": 1668.1621688683294,
-  "recent_window_days": 6.00001617755787
+  "recent_completed_per_day": 1429.85714282168,
+  "recent_window_days": 7.000000000173611
 }
