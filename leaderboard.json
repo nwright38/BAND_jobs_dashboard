@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T13:49",
+  "updated": "2026-12-06T23:49",
   "users": [
     {
       "user": "schmidta",
@@ -17,13 +17,14 @@
       "states": {
         "PENDING": 2,
         "TIMEOUT": 727,
-        "COMPLETED": 112629,
-        "RUNNING": 1,
+        "COMPLETED": 122627,
+        "RUNNING": 6234,
         "FAILED": 102511,
-        "CANCELLED": 38
+        "CANCELLED": 39,
+        "NODE_FAIL": 38
       },
-      "n_generated": 0.0,
-      "n_gemc": 0.0
+      "n_generated": 999800.0,
+      "n_gemc": 640487.0
     },
     {
       "user": "hauenst",
@@ -57,7 +58,7 @@
       "n_gemc": 719.0
     }
   ],
-  "recent_completed": 20387,
-  "recent_completed_per_day": 679.56666665985,
-  "recent_window_days": 30.00000000030093
+  "recent_completed": 10009,
+  "recent_completed_per_day": 1429.8571428122234,
+  "recent_window_days": 7.000000000219908
 }
