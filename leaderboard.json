@@ -1,15 +1,16 @@
 {
-  "updated": "2026-12-07T15:05",
+  "updated": "2026-12-08T13:47",
   "users": [
     {
       "user": "jphelan",
       "states": {
-        "PENDING": 2,
+        "PENDING": 1,
         "RUNNING": 1,
-        "FAILED": 14981,
+        "FAILED": 39168,
         "TIMEOUT": 8,
-        "CANCELLED": 15,
-        "COMPLETED": 9998
+        "CANCELLED": 5763,
+        "COMPLETED": 9998,
+        "NODE_FAIL": 62
       },
       "n_generated": 999800.0,
       "n_gemc": 640487.0
@@ -17,11 +18,9 @@
     {
       "user": "nwright",
       "states": {
-        "FAILED": 25003,
+        "FAILED": 30000,
         "COMPLETED": 22,
-        "TIMEOUT": 7,
-        "RUNNING": 3744,
-        "PENDING": 1
+        "TIMEOUT": 11
       },
       "n_generated": 78100.0,
       "n_gemc": 50124.0
@@ -29,15 +28,14 @@
     {
       "user": "tkutz",
       "states": {
-        "FAILED": 9980,
-        "RUNNING": 11,
-        "NODE_FAIL": 9
+        "FAILED": 9991,
+        "TIMEOUT": 9
       },
       "n_generated": 0.0,
       "n_gemc": 0.0
     }
   ],
   "recent_completed": 10020,
-  "recent_completed_per_day": 1431.4285713694019,
-  "recent_window_days": 7.000000000289352
+  "recent_completed_per_day": 1431.428571376502,
+  "recent_window_days": 7.00000000025463
 }
