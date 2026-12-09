@@ -10,16 +10,21 @@
     th:nth-child(2), td:nth-child(2) { text-align: left; }
     .battery { background: #eee; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 24px;}
     .charge  { background: #2a9d4b; height: 100%; width: 0; transition: width 0.6s; }
+    #updated { font-size: 13px; }
   </style>
 </head>
 <body>
   <h1>RGA Event Generation</h1>
-  <p id="updated"></p>
   <p id="progress"></p>
   <div class="battery">
     <div class="charge" id="charge"></div>
   </div>
   <p id="projection"></p>
+  <p style="font-size: 14px; margin-bottom: 24px;">
+  To get to <input type="number" id="wanted" min="0" style="width: 8em"> events
+  or <input type="number" id="wantedStats" min="0" step="0.1" style="width: 5em">x BAND stats:
+  <span id="estimate"></span>
+  </p>
   <h3>Leaderboard</h3>
   <table>
     <thead>
@@ -28,9 +33,11 @@
     <tbody id="rows"></tbody>
   </table>
   <a href="https://docs.google.com/document/d/1-kyVcAl8q-tO5pUIfltOUliXe3SW_tnqkEbGN7KtG4Q/edit?usp=sharing">Join the leaderboard!</a> (Submission instructions as of 12/9)
-
+  <p id="updated"></p>
+  
   <script>
     const EVENTS_BASELINE = 66000;
+    const BAND_STATS = EVENTS_BASELINE;
     const EVENTS_PER_JOB = .01;
     const EVENTS_GOAL = 660000;
 
@@ -59,7 +66,7 @@
         });
         
         const progress = Math.round( 100 * totalEventsCompleted / EVENTS_GOAL);
-        document.getElementById("progress").textContent = `We've generated approx ${Math.round(totalEventsCompleted)} of ${EVENTS_GOAL} events. Progress: ${progress}%`;        
+        document.getElementById("progress").textContent = `We've generated ${Math.round(totalEventsCompleted)} of ${EVENTS_GOAL} events (10x BAND stats). Progress: ${progress}%`;        
         document.getElementById("charge").style.width = progress + "%";
 
         const recentJobRate = data.recent_completed_per_day; 
@@ -77,6 +84,40 @@
           projection_message = `If we generate at the rate of the last ${recentRateWindow} days, we'll finish on ${niceDate}.`;
         }
         document.getElementById("projection").textContent = projection_message;
+
+        const box = document.getElementById("wanted");
+        const statsBox = document.getElementById("wantedStats");
+        const estimate = document.getElementById("estimate");
+        const blankMessage = `___ days at our ${recentRateWindow}-day pace.`;
+        estimate.textContent = blankMessage;
+
+        function showEstimate(wanted) {
+          if (!(wanted > 0)) {
+            estimate.textContent = blankMessage;
+            return;
+          }
+          if (wanted <= totalEventsCompleted) {
+            estimate.textContent = "we're already past that!";
+            return;
+          }
+          const eventsPerDay = data.recent_completed_per_day * EVENTS_PER_JOB;
+          const days = (wanted - totalEventsCompleted) / eventsPerDay;
+          const when = new Date(Date.now() + days * 86400000)
+            .toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          estimate.textContent = `it'll take about ${Math.round(days).toLocaleString()} days at our current ${recentRateWindow}-day pace (around ${when}).`;
+        }
+
+        box.addEventListener("input", () => {
+          const wanted = Number(box.value);
+          statsBox.value = box.value === "" ? "" : +(wanted / BAND_STATS).toFixed(2);
+          showEstimate(wanted);
+        });
+
+        statsBox.addEventListener("input", () => {
+          const wanted = Number(statsBox.value) * BAND_STATS;
+          box.value = statsBox.value === "" ? "" : Math.round(wanted);
+          showEstimate(wanted);
+        });
 
       });
   </script>
