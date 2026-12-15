@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T13:47",
+  "updated": "2026-12-15T13:47",
   "users": [
     {
       "user": "jphelan",
@@ -9,11 +9,45 @@
         "FAILED": 39168,
         "TIMEOUT": 200,
         "CANCELLED": 5763,
-        "COMPLETED": 34521,
+        "COMPLETED": 34522,
         "NODE_FAIL": 62
       },
-      "n_generated": 172660800.0,
-      "n_gemc": 110615482.0
+      "n_generated": 172667800.0,
+      "n_gemc": 110619928.0
+    },
+    {
+      "user": "nwright",
+      "states": {
+        "FAILED": 43258,
+        "COMPLETED": 7615,
+        "TIMEOUT": 44,
+        "CANCELLED": 42,
+        "RUNNING": 201,
+        "PENDING": 1
+      },
+      "n_generated": 53229100.0,
+      "n_gemc": 34104831.0
+    },
+    {
+      "user": "hauenst",
+      "states": {
+        "COMPLETED": 7461,
+        "TIMEOUT": 32,
+        "RUNNING": 9
+      },
+      "n_generated": 52220100.0,
+      "n_gemc": 33457588.0
+    },
+    {
+      "user": "schmidta",
+      "states": {
+        "COMPLETED": 7444,
+        "TIMEOUT": 57,
+        "RUNNING": 126,
+        "PENDING": 1
+      },
+      "n_generated": 52108000.0,
+      "n_gemc": 33385052.0
     },
     {
       "user": "asportes",
@@ -25,39 +59,17 @@
       "n_gemc": 22281622.0
     },
     {
-      "user": "nwright",
-      "states": {
-        "FAILED": 43258,
-        "COMPLETED": 1704,
-        "TIMEOUT": 43,
-        "CANCELLED": 42,
-        "PENDING": 1
-      },
-      "n_generated": 11852100.0,
-      "n_gemc": 7595452.0
-    },
-    {
       "user": "tkutz",
       "states": {
         "FAILED": 20085,
         "TIMEOUT": 15,
-        "RUNNING": 52,
-        "COMPLETED": 49
+        "COMPLETED": 101
       },
-      "n_generated": 343000.0,
-      "n_gemc": 219425.0
-    },
-    {
-      "user": "schmidta",
-      "states": {
-        "RUNNING": 5622,
-        "PENDING": 1
-      },
-      "n_generated": 0.0,
-      "n_gemc": 0.0
+      "n_generated": 707000.0,
+      "n_gemc": 452770.0
     }
   ],
-  "recent_completed": 31221,
-  "recent_completed_per_day": 4460.142856936369,
-  "recent_window_days": 7.000000000324074
+  "recent_completed": 52090,
+  "recent_completed_per_day": 7441.428571133278,
+  "recent_window_days": 7.000000000277777
 }
