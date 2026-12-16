@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-15T13:47",
+  "updated": "2026-12-16T13:47",
   "users": [
     {
       "user": "jphelan",
       "states": {
-        "PENDING": 2,
+        "PENDING": 1,
         "RUNNING": 1,
         "FAILED": 39168,
         "TIMEOUT": 200,
-        "CANCELLED": 5763,
+        "CANCELLED": 5764,
         "COMPLETED": 34522,
         "NODE_FAIL": 62
       },
@@ -16,38 +16,37 @@
       "n_gemc": 110619928.0
     },
     {
-      "user": "nwright",
+      "user": "schmidta",
       "states": {
-        "FAILED": 43258,
-        "COMPLETED": 7615,
-        "TIMEOUT": 44,
-        "CANCELLED": 42,
-        "RUNNING": 201,
-        "PENDING": 1
+        "COMPLETED": 14828,
+        "TIMEOUT": 173,
+        "RUNNING": 1
       },
-      "n_generated": 53229100.0,
-      "n_gemc": 34104831.0
+      "n_generated": 103796000.0,
+      "n_gemc": 66503659.0
     },
     {
       "user": "hauenst",
       "states": {
-        "COMPLETED": 7461,
-        "TIMEOUT": 32,
-        "RUNNING": 9
+        "COMPLETED": 14051,
+        "TIMEOUT": 38,
+        "RUNNING": 914
       },
-      "n_generated": 52220100.0,
-      "n_gemc": 33457588.0
+      "n_generated": 85176100.0,
+      "n_gemc": 54570218.0
     },
     {
-      "user": "schmidta",
+      "user": "nwright",
       "states": {
-        "COMPLETED": 7444,
-        "TIMEOUT": 57,
-        "RUNNING": 126,
-        "PENDING": 1
+        "FAILED": 43258,
+        "COMPLETED": 7786,
+        "TIMEOUT": 87,
+        "CANCELLED": 42,
+        "RUNNING": 108,
+        "PENDING": 2
       },
-      "n_generated": 52108000.0,
-      "n_gemc": 33385052.0
+      "n_generated": 54426100.0,
+      "n_gemc": 34872889.0
     },
     {
       "user": "asportes",
@@ -69,7 +68,7 @@
       "n_gemc": 452770.0
     }
   ],
-  "recent_completed": 52090,
-  "recent_completed_per_day": 7441.428571133278,
-  "recent_window_days": 7.000000000277777
+  "recent_completed": 59797,
+  "recent_completed_per_day": 8542.428571131959,
+  "recent_window_days": 7.000000000243056
 }
