@@ -1,63 +1,64 @@
 {
-  "updated": "2026-12-22T13:47",
+  "updated": "2026-12-23T13:47",
   "users": [
     {
       "user": "schmidta",
       "states": {
-        "COMPLETED": 52280,
-        "TIMEOUT": 227,
-        "RUNNING": 2854,
+        "COMPLETED": 59761,
+        "TIMEOUT": 247,
+        "RUNNING": 4621,
         "PENDING": 1
       },
-      "n_generated": 365960000.0,
-      "n_gemc": 234453133.0
+      "n_generated": 418327000.0,
+      "n_gemc": 268006317.0
     },
     {
       "user": "jphelan",
       "states": {
-        "PENDING": 1,
-        "RUNNING": 1,
+        "PENDING": 2,
+        "RUNNING": 18,
         "FAILED": 39168,
         "TIMEOUT": 200,
         "CANCELLED": 5764,
-        "COMPLETED": 34522,
+        "COMPLETED": 35312,
         "NODE_FAIL": 62
       },
-      "n_generated": 172667800.0,
-      "n_gemc": 110619928.0
+      "n_generated": 178197800.0,
+      "n_gemc": 114164842.0
     },
     {
       "user": "hauenst",
       "states": {
-        "COMPLETED": 20356,
-        "TIMEOUT": 45,
-        "RUNNING": 1,
+        "COMPLETED": 21025,
+        "TIMEOUT": 46,
+        "RUNNING": 2,
         "PENDING": 1
       },
-      "n_generated": 116701100.0,
-      "n_gemc": 74769270.0
+      "n_generated": 120046100.0,
+      "n_gemc": 76911750.0
+    },
+    {
+      "user": "jkahlbow",
+      "states": {
+        "COMPLETED": 14314,
+        "TIMEOUT": 18,
+        "RUNNING": 91,
+        "PENDING": 1
+      },
+      "n_generated": 100122100.0,
+      "n_gemc": 64145100.0
     },
     {
       "user": "nwright",
       "states": {
         "FAILED": 43258,
-        "COMPLETED": 14026,
-        "TIMEOUT": 90,
+        "COMPLETED": 14290,
+        "TIMEOUT": 95,
         "CANCELLED": 42,
-        "RUNNING": 269,
         "PENDING": 2
       },
-      "n_generated": 98106100.0,
-      "n_gemc": 62855058.0
-    },
-    {
-      "user": "jkahlbow",
-      "states": {
-        "COMPLETED": 7494,
-        "TIMEOUT": 18
-      },
-      "n_generated": 52382100.0,
-      "n_gemc": 33560707.0
+      "n_generated": 99954100.0,
+      "n_gemc": 64040359.0
     },
     {
       "user": "asportes",
@@ -79,7 +80,7 @@
       "n_gemc": 452770.0
     }
   ],
-  "recent_completed": 71635,
-  "recent_completed_per_day": 10233.571428131494,
-  "recent_window_days": 7.0000000003009255
+  "recent_completed": 73500,
+  "recent_completed_per_day": 10499.999999565973,
+  "recent_window_days": 7.000000000289352
 }
